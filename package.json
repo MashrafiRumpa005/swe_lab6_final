@@ -1,0 +1,19 @@
+{
+  "name": "smart-campus-issue-reporting",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev:api": "npm --prefix backend run dev",
+    "dev:user": "npm --prefix frontend run dev",
+    "build:user": "npm --prefix frontend run build",
+    "build": "npm --prefix frontend run build",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --rootDir backend",
+    "test:unit": "npm test -- --testPathPatterns=tests/unit",
+    "test:api": "npm test -- --testPathPatterns=tests/api"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
+  }
+}

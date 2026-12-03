@@ -1,0 +1,88 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    name: Backend unit and API tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+
+      - name: Install root test dependencies
+        run: npm ci
+
+      - name: Install backend dependencies
+        run: npm ci --prefix backend
+
+      - name: Run unit and API tests
+        run: npm test -- --json --outputFile=jest-results.json --reporters=default --reporters=github-actions
+
+      - name: Add test report to run summary
+        if: always()
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const reportPath = 'jest-results.json';
+          const lines = ['## Jest test report', ''];
+
+          if (!fs.existsSync(reportPath)) {
+            lines.push('Jest did not produce a results file.');
+          } else {
+            const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+            const rows = [];
+            const failureDetails = [];
+            lines.push(
+              `**${report.numPassedTests} passed, ${report.numFailedTests} failed, ${report.numPendingTests} skipped** across ${report.numTotalTestSuites} test suites.`,
+              '',
+              '| Test suite | Result | Tests passed |',
+              '| --- | --- | ---: |',
+            );
+
+            for (const suite of report.testResults) {
+              const tests = suite.assertionResults || [];
+              const passed = tests.filter((test) => test.status === 'passed').length;
+              const failed = tests.filter((test) => test.status === 'failed');
+              const name = path.relative(process.cwd(), suite.name).replaceAll('|', '\\|');
+              rows.push(`| ${name} | ${failed.length ? 'Failed' : 'Passed'} | ${passed}/${tests.length} |`);
+
+              for (const test of failed) {
+                failureDetails.push(
+                  `- **${test.fullName}**: ${test.failureMessages.join(' ').replaceAll('\n', ' ')}`,
+                );
+              }
+            }
+            lines.push(...rows);
+
+            if (failureDetails.length) {
+              lines.push('', '### Failed tests', '', ...failureDetails);
+            }
+          }
+
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${lines.join('\n')}\n`);
+          NODE
+
+      - name: Upload Jest results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jest-results
+          path: jest-results.json
+          if-no-files-found: ignore
