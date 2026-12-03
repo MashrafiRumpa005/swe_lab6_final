@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id                  Int              @id @default(autoincrement())
+  full_name           String
+  email               String           @unique
+  password_hash       String
+  roll                String?          @unique
+  session             String?
+  department          String?
+  hall_name           String?
+  gender              String?
+  phone               String?
+  profile_image       String?
+  created_at          DateTime         @default(now())
+  updated_at          DateTime         @updatedAt
+  issues              Issue[]
+  comments            Comment[]
+  likes               IssueLike[]
+  lostFoundItems      LostFoundItem[]
+  lostFoundClaims     LostFoundClaim[]
+}
+
+model Issue {
+  id          Int         @id @default(autoincrement())
+  title       String
+  category    String
+  location    String
+  description String
+  images      String?     @default("[]")
+  status      String      @default("Pending")
+  privacy     String      @default("Private") // "Private" or "Public"
+  likes       Int         @default(0)
+  dislikes    Int         @default(0)
+  createdAt   DateTime    @default(now())
+  author      User?       @relation(fields: [authorId], references: [id])
+  authorId    Int?
+  comments    Comment[]
+  reactions   IssueLike[]
+}
+
+model Notice {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  type      String   @default("Announcement") // "Announcement", "Update", "Feature"
+  category  String   @default("Public") // "Public" or "Private"
+  author    String   @default("Campus")
+  published DateTime @default(now())
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  content   String
+  createdAt DateTime @default(now())
+  issue     Issue    @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  issueId   Int
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId  Int
+}
+
+model IssueLike {
+  id        Int      @id @default(autoincrement())
+  issue     Issue    @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  issueId   Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+  type      String // "LIKE" or "DISLIKE"
+  createdAt DateTime @default(now())
+
+  @@unique([issueId, userId])
+}
+
+model LostFoundItem {
+  id            Int              @id @default(autoincrement())
+  type          String
+  title         String
+  description   String
+  category      String           @default("General")
+  location      String
+  images        String?          @default("[]")
+  contactOption String           @default("In-app claim")
+  contactDetail String?
+  status        String           @default("Pending")
+  resolution    String           @default("Open")
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  author        User             @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId      Int
+  claims        LostFoundClaim[]
+}
+
+model LostFoundClaim {
+  id          Int           @id @default(autoincrement())
+  message     String
+  status      String        @default("Pending")
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  item        LostFoundItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  itemId      Int
+  requester   User          @relation(fields: [requesterId], references: [id], onDelete: Cascade)
+  requesterId Int
+}
+
