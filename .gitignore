@@ -1,0 +1,10 @@
+node_modules/
+**/node_modules/
+**/._*
+.DS_Store
+**/dist/
+.env
+**/.env
+**/*.db
+**/*.sqlite
+**/*.sqlite3
