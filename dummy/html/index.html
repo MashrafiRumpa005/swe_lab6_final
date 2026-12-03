@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>ResolveX | Smart Campus Reporting</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Nunito:wght@200..1000&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(
+        to bottom,
+        #8fb3d9 0%,
+        #a9c0da 30%,
+        #c9d3dc 60%,
+        #dcd6c7 100%
+      );
+      background-attachment: fixed;
+    }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+
+<body class="flex flex-col">
+
+  <div class="flex-grow relative">
+    
+    <header class="absolute inset-x-0 top-0 z-50">
+      <nav aria-label="Global" class="flex items-center justify-between p-6 lg:px-8">
+        <div class="flex lg:flex-1">
+          <a href="index.html" class="-m-1.5 p-1.5 flex items-center gap-2">
+            <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=blue&shade=600" alt="" class="h-8 w-auto" />
+            <span class="text-2xl font-bold text-blue-950 font-['Montserrat']">ResolveX</span>
+          </a>
+        </div>
+        
+        <div class="flex lg:hidden">
+          <button type="button" command="show-modal" commandfor="mobile-menu" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-blue-900">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-6">
+              <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="hidden lg:flex lg:gap-x-12">
+          <a href="index.html" class="text-sm font-semibold text-blue-900 hover:text-blue-700 transition-colors">Overview</a>
+          <a href="complaint_page.html" class="text-sm font-semibold text-blue-900 hover:text-blue-700 transition-colors">Reports</a>
+          <a href="noticeboard.html" class="text-sm font-semibold text-blue-900 hover:text-blue-700 transition-colors">Notice</a>
+          <a href="about.html" class="text-sm font-semibold text-blue-900 hover:text-blue-700 transition-colors">About</a>
+        </div>
+        <div class="hidden lg:flex lg:flex-1 lg:justify-end">
+          <a href="login.html" class="text-sm font-semibold text-blue-900 hover:text-blue-700 transition-colors">Log in &rarr;</a>
+        </div>
+      </nav>
+
+      <dialog id="mobile-menu" class="backdrop:bg-blue-900/20 lg:hidden">
+        <div class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto form-card p-6 sm:max-w-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xl font-bold text-blue-900">ResolveX</span>
+            <button type="button" command="close" commandfor="mobile-menu" class="text-blue-900">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-6">
+                <path d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="mt-6 space-y-2">
+            <a href="index.html" class="block rounded-lg px-3 py-2 text-base font-semibold text-blue-900 hover:bg-white/50">Overview</a>
+            <a href="complaint_page.html" class="block rounded-lg px-3 py-2 text-base font-semibold text-blue-900 hover:bg-white/50">Reports</a>
+            <a href="noticeboard.html" class="block rounded-lg px-3 py-2 text-base font-semibold text-blue-900 hover:bg-white/50">Notice</a>
+            <a href="about.html" class="block rounded-lg px-3 py-2 text-base font-semibold text-blue-900 hover:bg-white/50">About</a>
+            <hr class="border-blue-100 my-4">
+            <a href="login.html" class="block rounded-lg px-3 py-2 text-base font-bold text-blue-900">Log in</a>
+          </div>
+        </div>
+      </dialog>
+    </header>
+
+    <div class="relative isolate px-6 pt-14 lg:px-8">
+      <div class="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
+        <div class="text-center">
+          <h1 class="text-5xl font-bold tracking-tight text-blue-950 sm:text-7xl font-['Montserrat']">Smart Campus Issue Reporting System</h1>
+          <p class="mt-8 text-lg font-medium text-blue-900/80 sm:text-xl/8">Empowering students to build a better campus. Report issues, track progress, and see change in real-time.</p>
+          <div class="mt-10 flex items-center justify-center gap-x-6">
+            <a href="complaint_page.html" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white shadow-xl hover:bg-blue-800 transform hover:-translate-y-1 transition-all">Report an Issue</a>
+            <a href="about.html" class="text-sm font-bold text-blue-900 hover:text-blue-700">Learn more <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="w-full bg-white/50 backdrop-blur-md border-t border-white/20">
+      <div class="w-full max-w-screen-xl mx-auto px-6 py-8 md:py-12">
+          <div class="sm:flex sm:items-center sm:justify-between">
+              <a href="index.html" class="flex items-center mb-6 sm:mb-0 space-x-3 group">
+                  <span class="self-center text-2xl font-bold text-blue-950">ResolveX</span>
+              </a>
+
+              <ul class="flex flex-wrap items-center gap-y-2 text-sm font-semibold text-blue-900/70">
+                  <li><a href="about.html" class="hover:text-blue-900 me-6 transition-colors">About</a></li>
+                  <li><a href="#" class="hover:text-blue-900 me-6 transition-colors">Privacy</a></li>
+                  <li><a href="#" class="hover:text-blue-900 transition-colors">Contact</a></li>
+              </ul>
+          </div>
+          <div class="mt-8 pt-8 border-t border-blue-900/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+              <span class="text-xs font-medium uppercase tracking-widest text-blue-900/50">
+                  © 2026 RUET. Built for Excellence.
+              </span>
+          </div>
+      </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
+</body>
+
+</html>

@@ -1,0 +1,147 @@
+body{
+    margin: 0px;
+    padding: 0px;
+}
+
+.homepage-header{
+    display: flex;
+    justify-content: space-between;
+    /* z-index: 1;
+    position: absolute; */
+    margin-top: 15px;
+    border-bottom: 2px;
+    border-color: black;
+    margin-left: 0px;
+    margin-right: 0px;
+    padding: 0px;
+    height: 50px;
+    margin-bottom: 0px;
+}
+.hamburger {
+    display: block; /* Show the hamburger */
+    font-size: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.right-header {
+    display: none; /* Hide the full menu on small screens */
+}
+
+@media (min-width: 768px) {
+    .hamburger {
+        display: none; /* Hide the hamburger on desktop */
+    }
+
+    .right-header {
+        display: flex; /* Show the links as a row */
+        gap: 20px;
+    }
+}
+/* .right-header{
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    align-items: center;
+} */
+.header-login{
+    font-family: "Montserrat",Arial, Helvetica;
+    font-size: 15px;
+    font-weight: 500;
+    color: white;
+    background-color: rgb(212, 24, 149);
+    width: 80px;
+    padding: 7px; 
+    margin-right: 15px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 7px;
+    /* margin-top: 10px; */
+}
+.header-resolve{
+    font-family: "Montserrat",Arial, Helvetica;
+    font-weight: 500;
+    font-size: 15px;
+    color: rgb(224, 88, 8);
+}
+.header-overview{
+    font-family: "Montserrat",Arial, Helvetica;
+    font-weight: 500;
+    font-size: 15px;
+    color: rgb(224, 88, 8);
+
+}
+.header-process{
+    font-family: "Montserrat",Arial, Helvetica;
+    font-weight: 500;
+    font-size: 15px;
+    color: rgb(224, 88, 8);
+
+}
+.header-categories{
+    font-family: "Montserrat",Arial, Helvetica;
+    font-weight: 500;
+    font-size: 15px;
+    color: rgb(224, 88, 8);
+
+}
+.header-about{
+    font-family: "Montserrat",Arial, Helvetica;
+    font-weight: 500;
+    font-size: 15px;
+    color: rgb(224, 88, 8);
+
+}
+.left-header{
+    display: flex;
+    align-items:center;
+    margin-left: 10px;
+    font-family: "Montserrat",Arial, Helvetica;
+    font-weight: 500;
+    font-size: 15px;
+}
+.header-login:hover{
+    background-color: purple;
+}
+/* @media (min-width: 576px) and (max-width: 767.98px) {
+
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .right-header {
+
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .right-header {
+        background-color: white;
+        color: white;
+
+    }
+    .header-about{
+        background-color: white;
+        color: white;
+    }
+    .header-categories{
+        background-color: white;
+        color: white;
+    }
+    .header-login{
+        background-color: white;
+        color: white;
+    }
+}
+
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+    .right-header {
+
+    }
+}
+
+@media (min-width: 1600px) {
+    .right-header {
+
+    }
+} */

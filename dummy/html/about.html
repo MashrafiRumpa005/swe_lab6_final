@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Smart Campus IRS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-top:    #8fb3d9;
+      --blue-mid:    #a9c0da;
+      --gray-mid:    #c9d3dc;
+      --cream:       #dcd6c7;
+      --ink:         #1c2e40;
+      --ink-soft:    #3a5168;
+      --ink-muted:   #607d96;
+      --glass-bg:    rgba(255,255,255,0.45);
+      --glass-bg2:   rgba(255,255,255,0.28);
+      --glass-bd:    rgba(255,255,255,0.70);
+      --glass-bd2:   rgba(255,255,255,0.45);
+      --accent:      #2a6496;
+      --accent-lt:   rgba(42,100,150,0.12);
+      --shadow:      0 4px 32px rgba(28,46,64,0.10);
+      --shadow-sm:   0 2px 12px rgba(28,46,64,0.08);
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      background: linear-gradient(to bottom, #8fb3d9 0%, #a9c0da 30%, #c9d3dc 60%, #dcd6c7 100%);
+      background-attachment: fixed;
+    }
+
+    /* ── NAV ───────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(143,179,217,0.55);
+      border-bottom: 1px solid var(--glass-bd2);
+      padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px; font-weight: 600; color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-brand .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); display: inline-block;
+    }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: 14px; font-weight: 400; color: var(--ink-soft);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a.active { color: var(--ink); font-weight: 500; }
+    .nav-cta {
+      background: var(--ink); color: #fff;
+      font-size: 13px; font-weight: 500;
+      padding: 8px 20px; border-radius: 6px;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ──────────────────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 96px 24px 72px;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .tag-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--glass-bg); border: 1px solid var(--glass-bd);
+      border-radius: 20px; padding: 5px 16px;
+      font-size: 12px; font-weight: 500; color: var(--accent);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+    .tag-pill span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 60px);
+      font-weight: 600; line-height: 1.15;
+      color: var(--ink);
+      max-width: 720px; margin: 0 auto 20px;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero p {
+      font-size: 17px; font-weight: 300; color: var(--ink-soft);
+      line-height: 1.75; max-width: 540px; margin: 0 auto 40px;
+    }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--ink); color: #fff;
+      font-size: 14px; font-weight: 500;
+      padding: 12px 28px; border-radius: 8px;
+      text-decoration: none; transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--glass-bg); border: 1px solid var(--glass-bd);
+      color: var(--ink); font-size: 14px; font-weight: 500;
+      padding: 12px 28px; border-radius: 8px;
+      text-decoration: none; backdrop-filter: blur(8px);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.6); transform: translateY(-1px); }
+
+    /* ── STATS BAR ─────────────────────────────────────── */
+    .stats-bar {
+      max-width: 860px; margin: 0 auto 64px; padding: 0 24px;
+    }
+    .stats-inner {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--glass-bg); border: 1px solid var(--glass-bd);
+      border-radius: 14px; backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .stat-item {
+      padding: 28px 24px; text-align: center;
+      border-right: 1px solid var(--glass-bd2);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px; font-weight: 600; color: var(--ink);
+      display: block; line-height: 1;
+    }
+    .stat-item .lbl {
+      font-size: 12px; font-weight: 400; color: var(--ink-muted);
+      margin-top: 6px; display: block;
+    }
+
+    /* ── SECTION WRAPPER ───────────────────────────────── */
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    .section { margin-bottom: 64px; }
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 4vw, 32px); font-weight: 600;
+      color: var(--ink); margin-bottom: 16px; line-height: 1.3;
+    }
+    .section-body {
+      font-size: 15px; font-weight: 300; color: var(--ink-soft);
+      line-height: 1.8; max-width: 600px;
+    }
+
+    /* ── MISSION CARD ──────────────────────────────────── */
+    .mission-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-bd);
+      border-radius: 20px;
+      padding: 48px 48px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+      align-items: center;
+    }
+    .mission-card .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 80px; line-height: 0.7; color: rgba(42,100,150,0.18);
+      display: block; margin-bottom: 8px;
+    }
+    .mission-card blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 400; font-style: italic;
+      color: var(--ink); line-height: 1.65;
+    }
+    .mission-visual {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .flow-step {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--glass-bg2); border: 1px solid var(--glass-bd2);
+      border-radius: 10px; padding: 12px 16px;
+      transition: background 0.2s;
+    }
+    .flow-step:hover { background: rgba(255,255,255,0.5); }
+    .flow-step .step-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 12px; font-weight: 500;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .flow-step .step-text { font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+    .flow-connector {
+      width: 1px; height: 10px; background: var(--glass-bd);
+      margin-left: 28px;
+    }
+
+    /* ── FEATURES GRID ─────────────────────────────────── */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+    }
+    .feat-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-bd);
+      border-radius: 16px; padding: 28px;
+      backdrop-filter: blur(10px); box-shadow: var(--shadow-sm);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .feat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .feat-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .feat-card h3 { font-size: 16px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+    .feat-card p { font-size: 13px; font-weight: 300; color: var(--ink-soft); line-height: 1.7; }
+
+    /* ── ROLES ─────────────────────────────────────────── */
+    .roles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .role-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-bd);
+      border-radius: 16px; overflow: hidden;
+      backdrop-filter: blur(10px); box-shadow: var(--shadow-sm);
+    }
+    .role-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--glass-bd2);
+    }
+    .role-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 20px;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .badge-student { background: rgba(42,100,150,0.12); color: #2a6496; }
+    .badge-teacher { background: rgba(29,158,117,0.12); color: #0f6e56; }
+    .badge-admin   { background: rgba(186,117,23,0.12);  color: #7a4d10; }
+    .role-header h3 { font-size: 17px; font-weight: 500; color: var(--ink); }
+    .role-body { padding: 16px 24px 20px; }
+    .role-body li {
+      list-style: none; font-size: 13px; font-weight: 300;
+      color: var(--ink-soft); padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.35);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .role-body li:last-child { border-bottom: none; }
+    .role-body li::before {
+      content: ''; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--ink-muted); flex-shrink: 0;
+    }
+
+    /* ── FEED SECTION ──────────────────────────────────── */
+    .feed-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .feed-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-bd);
+      border-radius: 16px; padding: 32px;
+      backdrop-filter: blur(10px); box-shadow: var(--shadow-sm);
+    }
+    .feed-card .feed-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .feed-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 600; color: var(--ink); margin-bottom: 10px;
+    }
+    .feed-card p { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.75; }
+    .feed-card ul { margin-top: 14px; }
+    .feed-card ul li {
+      list-style: none; font-size: 13px; font-weight: 300;
+      color: var(--ink-soft); padding: 4px 0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .feed-card ul li::before { content: '✓'; color: var(--accent); font-weight: 500; font-size: 13px; }
+
+    /* ── TEAM / CLOSING CTA ────────────────────────────── */
+    .cta-card {
+      background: var(--ink);
+      border-radius: 20px; padding: 56px 48px;
+      text-align: center; box-shadow: var(--shadow);
+    }
+    .cta-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px; font-weight: 600; color: #fff; margin-bottom: 14px;
+    }
+    .cta-card p { font-size: 15px; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.75; margin-bottom: 32px; }
+    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .cta-btn-w {
+      background: #fff; color: var(--ink);
+      font-size: 14px; font-weight: 500;
+      padding: 12px 28px; border-radius: 8px;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .cta-btn-w:hover { opacity: 0.88; }
+    .cta-btn-g {
+      background: transparent; border: 1px solid rgba(255,255,255,0.35);
+      color: rgba(255,255,255,0.85); font-size: 14px; font-weight: 400;
+      padding: 12px 28px; border-radius: 8px;
+      text-decoration: none; transition: border-color 0.2s;
+    }
+    .cta-btn-g:hover { border-color: rgba(255,255,255,0.7); }
+
+    /* ── FOOTER ────────────────────────────────────────── */
+    footer {
+      text-align: center; padding: 32px 24px;
+      font-size: 13px; font-weight: 300; color: var(--ink-muted);
+      border-top: 1px solid rgba(255,255,255,0.35);
+      margin-top: 64px;
+    }
+    footer strong { font-weight: 500; color: var(--ink-soft); }
+
+    /* ── ANIMATIONS ────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero > * { animation: fadeUp 0.6s ease both; }
+    .hero .tag-pill   { animation-delay: 0.05s; }
+    .hero h1          { animation-delay: 0.15s; }
+    .hero p           { animation-delay: 0.25s; }
+    .hero-actions     { animation-delay: 0.35s; }
+
+    /* ── RESPONSIVE ────────────────────────────────────── */
+    @media (max-width: 700px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .mission-card { grid-template-columns: 1fr; padding: 32px; gap: 28px; }
+      .features-grid, .roles-grid, .feed-cards { grid-template-columns: 1fr; }
+      .cta-card { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-brand" href="#"><span class="dot"></span>SmartCampus IRS</a>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#" class="active">About</a>
+      <a href="#">Feed</a>
+      <a href="#">Report Issue</a>
+    </div>
+    <a href="#" class="nav-cta">Sign In</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="tag-pill"><span></span>Smart Campus Initiative</div>
+    <h1>A smarter way to resolve<br><em>campus issues</em></h1>
+    <p>An intelligent reporting platform that connects students, teachers, and administrators — turning problems into resolutions, transparently.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Report an Issue</a>
+      <a href="#" class="btn-outline">View Public Feed</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="num">3</span>
+        <span class="lbl">User Roles</span>
+      </div>
+      <div class="stat-item">
+        <span class="num">2</span>
+        <span class="lbl">Feed Types</span>
+      </div>
+      <div class="stat-item">
+        <span class="num">5</span>
+        <span class="lbl">Status Stages</span>
+      </div>
+      <div class="stat-item">
+        <span class="num">∞</span>
+        <span class="lbl">Issues Tracked</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSION -->
+  <div class="container">
+    <section class="section">
+      <p class="section-label">Our Mission</p>
+      <div class="mission-card">
+        <div>
+          <span class="quote-mark">"</span>
+          <blockquote>Every campus problem deserves to be heard, tracked, and resolved — not ignored and forgotten.</blockquote>
+        </div>
+        <div class="mission-visual">
+          <div class="flow-step">
+            <div class="step-num">1</div>
+            <div class="step-text">Student submits an issue with details &amp; photo</div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step">
+            <div class="step-num">2</div>
+            <div class="step-text">Issue is logged with a unique tracking ID</div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step">
+            <div class="step-num">3</div>
+            <div class="step-text">Admin or teacher reviews and takes action</div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step">
+            <div class="step-num">4</div>
+            <div class="step-text">Resolution is posted and issue is closed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section">
+      <p class="section-label">Key Features</p>
+      <h2 class="section-title">Everything needed to manage campus issues</h2>
+      <p class="section-body" style="margin-bottom:32px;">Designed for real campus workflows — from submission to resolution, every step is clear, tracked, and accountable.</p>
+
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(42,100,150,0.12);">
+            <svg width="22" height="22" fill="none" stroke="#2a6496" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <h3>Issue Submission</h3>
+          <p>Students upload issues with descriptions, photos, and location. Each report gets a unique ID for tracking throughout its lifecycle.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(29,158,117,0.12);">
+            <svg width="22" height="22" fill="none" stroke="#1d9e75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3>Real-time Resolution Tracking</h3>
+          <p>Admins and teachers update issue status live — Under Review, In Progress, or Resolved — so reporters always know what's happening.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(127,119,221,0.12);">
+            <svg width="22" height="22" fill="none" stroke="#7f77dd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Role-Based Access Control</h3>
+          <p>Students, teachers, and administrators each have tailored dashboards and permissions — ensuring the right eyes see the right information.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(186,117,23,0.12);">
+            <svg width="22" height="22" fill="none" stroke="#ba7517" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </div>
+          <h3>Issue History &amp; Archive</h3>
+          <p>All closed issues are archived and searchable. Identify recurring patterns and make data-driven decisions to improve campus life.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEED -->
+    <section class="section">
+      <p class="section-label">Feed System</p>
+      <h2 class="section-title">Public visibility. Private security.</h2>
+      <p class="section-body" style="margin-bottom:32px;">Not every issue should be public. Our dual-feed system gives flexibility without sacrificing transparency.</p>
+      <div class="feed-cards">
+        <div class="feed-card">
+          <div class="feed-icon" style="background:rgba(42,100,150,0.12);">
+            <svg width="24" height="24" fill="none" stroke="#2a6496" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3>Public Feed</h3>
+          <p>Community-wide visibility. All campus members can view, follow progress, and stay informed about issues that affect everyone.</p>
+          <ul>
+            <li>Visible to all logged-in users</li>
+            <li>Shows status updates in real time</li>
+            <li>Builds campus accountability</li>
+            <li>Encourages community reporting</li>
+          </ul>
+        </div>
+        <div class="feed-card">
+          <div class="feed-icon" style="background:rgba(99,26,90,0.10);">
+            <svg width="24" height="24" fill="none" stroke="#7f77dd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>Private Feed</h3>
+          <p>Sensitive issues are restricted to authorized staff only — protecting student privacy while ensuring the right people take action.</p>
+          <ul>
+            <li>Accessible only to admins &amp; teachers</li>
+            <li>Protects sensitive personal reports</li>
+            <li>Secure resolution workflow</li>
+            <li>Confidential issue handling</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROLES -->
+    <section class="section">
+      <p class="section-label">User Roles</p>
+      <h2 class="section-title">Built for every campus member</h2>
+      <p class="section-body" style="margin-bottom:32px;">Three distinct roles, each with purpose-built tools and the right level of access.</p>
+      <div class="roles-grid">
+        <div class="role-card">
+          <div class="role-header">
+            <span class="role-badge badge-student">Student</span>
+            <h3>Report &amp; Track</h3>
+          </div>
+          <ul class="role-body">
+            <li>Submit new issues</li>
+            <li>Upload photos &amp; details</li>
+            <li>Track issue status</li>
+            <li>View public feed</li>
+            <li>Receive notifications</li>
+          </ul>
+        </div>
+        <div class="role-card">
+          <div class="role-header">
+            <span class="role-badge badge-teacher">Teacher</span>
+            <h3>Review &amp; Update</h3>
+          </div>
+          <ul class="role-body">
+            <li>Review assigned issues</li>
+            <li>Post resolution updates</li>
+            <li>Access private feed</li>
+            <li>Mark issues resolved</li>
+            <li>Communicate with students</li>
+          </ul>
+        </div>
+        <div class="role-card">
+          <div class="role-header">
+            <span class="role-badge badge-admin">Admin</span>
+            <h3>Manage &amp; Oversee</h3>
+          </div>
+          <ul class="role-body">
+            <li>Full system access</li>
+            <li>Assign issues to teachers</li>
+            <li>Manage user accounts</li>
+            <li>View all feeds &amp; reports</li>
+            <li>Generate analytics reports</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="cta-card">
+        <h2>Ready to improve your campus?</h2>
+        <p>Join thousands of students, teachers, and administrators already using the Smart Campus Issue Reporting System to make campus life better — one resolved issue at a time.</p>
+        <div class="cta-actions">
+          <a href="#" class="cta-btn-w">Get Started</a>
+          <a href="#" class="cta-btn-g">Learn more →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>Smart Campus IRS</strong> &nbsp;·&nbsp; Built for better campus life &nbsp;·&nbsp; &copy; 2025 All rights reserved
+  </footer>
+
+</body>
+</html>

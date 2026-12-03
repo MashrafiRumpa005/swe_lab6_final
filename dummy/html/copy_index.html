@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Navigation Menu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./styles/all.css">
+</head>
+
+<body>
+<!-- Include this script tag or install `@tailwindplus/elements` via npm: -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script> -->
+
+<!-- bg-gray-900 -->
+<div class=""> 
+  <header class="absolute inset-x-0 top-0 z-50">
+    <nav aria-label="Global" class="flex items-center justify-between p-6 lg:px-8">
+      <div class="flex lg:flex-1">
+        <a href="index.html" class="-m-1.5 p-1.5">
+          <span class="sr-only">Your Company</span>
+          <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500" alt="" class="h-8 w-auto" />
+        </a>
+      </div>
+      <div class="flex lg:hidden">
+        <button type="button" command="show-modal" commandfor="mobile-menu" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-blue-900 hover:text-blue-800 transition-colors">
+          <span class="sr-only">Open main menu</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
+            <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="hidden lg:flex lg:gap-x-12">
+        <a href="index.html" class="text-sm/6 font-semibold text-blue-900 hover:text-blue-800 transition-colors">Overview</a>
+        <a href="./html/complaint_page.html" class="text-sm/6 font-semibold text-blue-900 hover:text-blue-800 transition-colors">Reports</a>
+        <a href="./html/noticeboard.html" class="text-sm/6 font-semibold text-blue-900 hover:text-blue-800 transition-colors">Notice</a>
+        <a href="./html/about.html" class="text-sm/6 font-semibold text-blue-900 hover:text-blue-800 transition-colors">About</a>
+      </div>
+      <div class="hidden lg:flex lg:flex-1 lg:justify-end">
+        <a href="./html/login.html" class="text-sm/6 font-semibold text-blue-900 hover:text-blue-800 transition-colors">Log in <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </nav>
+    <el-dialog>
+      <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
+        <div tabindex="0" class="fixed inset-0 focus:outline-none">
+          <el-dialog-panel class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10">
+            <div class="flex items-center justify-between">
+              <a href="index.html" class="-m-1.5 p-1.5">
+                <span class="sr-only">Your Company</span>
+                <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500" alt="" class="h-8 w-auto" />
+              </a>
+              <button type="button" command="close" commandfor="mobile-menu" class="-m-2.5 rounded-md p-2.5 text-blue-900 hover:text-blue-800 transition-colors">
+                <span class="sr-only">Close menu</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
+                  <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <div class="mt-6 flow-root">
+              <div class="-my-6 divide-y divide-white/10">
+                <div class="space-y-2 py-6">
+                  <a href="index.html" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-blue-900 hover:bg-blue-200">Overview</a>
+                  <a href="./html/complaint_page.html" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-blue-900 hover:bg-blue-200">Reports</a>
+                  <a href="./html/noticeboard.html" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-blue-900 hover:bg-blue-200">Notice</a>
+                  <a href="./html/about.html" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-blue-900 hover:bg-blue-200">About</a>
+                </div>
+                <div class="py-6">
+                  <a href="./html/login.html" class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-blue-900 hover:bg-blue-200">Log in</a>
+                </div>
+              </div>
+            </div>
+          </el-dialog-panel>
+        </div>
+      </dialog>
+    </el-dialog>
+  </header>
+
+  <div class="relative isolate px-6 pt-2 lg:px-8">
+    <div aria-hidden="true" class="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80">
+      <div style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)" class="relative left-[calc(50%-11rem)] aspect-1155/678 w-144.5 -translate-x-1/2 rotate-30 bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-30 sm:left-[calc(50%-30rem)] sm:w-288.75"></div>
+    </div>
+    <div class="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
+      <!-- <div class="hidden sm:mb-8 sm:flex sm:justify-center">
+        <div class="relative rounded-full px-3 py-1 text-sm/6 text-gray-400 ring-1 ring-white/10 hover:ring-white/20">
+          Announcing our next round of funding. <a href="#" class="font-semibold text-indigo-400"><span aria-hidden="true" class="absolute inset-0"></span>Read more <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div> -->
+      <div class="text-center">
+        <h1 class="text-5xl font-semibold tracking-tight text-balance text-blue-950 sm:text-7xl">Smart Campus Issue Reporting System</h1>
+        <p class="mt-8 text-lg font-medium text-pretty text-blue-900 sm:text-xl/8">This platform allows students to report campus-related issues and track their resolution status</p>
+        <div class="mt-10 flex items-center justify-center gap-x-6">
+          <a href="./html/complaint_page.html" class="rounded-md bg-blue-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-lg hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 transition-colors">Report an Issue</a>
+          <a href="./html/about.html" class="text-sm/6 font-semibold text-blue-900 hover:text-blue-800 transition-colors">Learn more <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+    <div aria-hidden="true" class="absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-30rem)]">
+      <div style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)" class="relative left-[calc(50%+3rem)] aspect-1155/678 w-144.5 -translate-x-1/2 bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-30 sm:left-[calc(50%+36rem)] sm:w-288.75"></div>
+    </div>
+  </div>
+</div>
+
+
+<footer class="w-full bg-blue-400 backdrop-blur-md border-t border-blue-300">
+    <div class="w-full max-w-screen-xl mx-auto px-6 py-8 md:py-12">
+        <div class="sm:flex sm:items-center sm:justify-between">
+            <a href="/" class="flex items-center mb-6 sm:mb-0 space-x-3 group">
+                <div class="p-1.5 bg-blue-50 rounded-lg group-hover:bg-blue-100 transition-colors">
+                    <img src="https://flowbite.com/docs/images/logo.svg" class="h-6" alt="ResolveX Logo" />
+                </div>
+                <span class="self-center text-2xl font-bold tracking-tight text-blue-900">ResolveX</span>
+            </a>
+
+            <ul class="flex flex-wrap items-center gap-y-2 text-sm font-semibold text-blue-700/80">
+                <li>
+                    <a href="./html/about.html" class="hover:text-blue-600 me-6 transition-colors">About</a>
+                </li>
+                <li>
+                    <a href="#" class="hover:text-blue-600 me-6 transition-colors">Privacy Policy</a>
+                </li>
+                <li>
+                    <a href="#" class="hover:text-blue-600 me-6 transition-colors">Terms of Use</a>
+                </li>
+                <li>
+                    <a href="#" class="hover:text-blue-600 transition-colors">Contact</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="mt-8 pt-8 border-t border-blue-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <span class="text-xs font-medium uppercase tracking-widest text-blue-400">
+                © 2026 <a href="#" class="hover:text-blue-600 transition-colors">RUET</a>. Built for Excellence.
+            </span>
+            
+            <div class="flex space-x-5 text-blue-400">
+               <span class="text-xs italic">All Rights Reserved.</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+    
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
+</body>
+
+</html>

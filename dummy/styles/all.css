@@ -1,0 +1,19 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    #8fb3d9 0%,     /* top soft blue */
+    #a9c0da 30%,    /* lighter blue */
+    #c9d3dc 60%,    /* grayish */
+    #dcd6c7 100%    /* light cream bottom */
+  );
+  background-attachment: fixed;
+}
+
+
+
+* {
+  color-scheme: light;
+}

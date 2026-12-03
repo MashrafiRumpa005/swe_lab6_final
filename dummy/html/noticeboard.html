@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title></title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-gray-200 flex flex-col gap-4">
+    <div class="flex h-16 justify-between items-center bg-cyan-100 static">
+      <div class="flex">
+        <div class="opacity-50">
+          <svg class="fill-current text-black mt-1" xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M440-160q-17 0-28.5-11.5T400-200v-240L168-736q-15-20-4.5-42t36.5-22h560q26 0 36.5 22t-4.5 42L560-440v240q0 17-11.5 28.5T520-160h-80Zm40-308 198-252H282l198 252Zm0 0Z"/></svg> 
+        </div>
+        <div class="text-lg mr-1 font-normal">Filter</div>
+      </div>
+      <div>
+        <label class="text-lg mr-1 font-normal">Date</label>
+        <input type="date" class="border rounded  mr-7 pl-2 h-10 text-lg">
+      </div>
+    </div>
+    
+    
+    <div class="grid lg:grid-cols-4 sm:grid-cols-2 gap-4 mx-4" >
+      <div class="flex flex-col h-fit bg-white p-3 rounded">
+        <div class="text-[19px] font-[500] font-serif  text-wrap">
+          Dhinkachika Dhinkachika Dhikanka. Mon amar pagol hoye poddo 
+        </div>
+        
+        <div id="full-message-wrapper">
+          <div id="full-message" class="text-wrap text-justify hidden">
+            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
+            <br>
+            Lorem ipsum dolor sit amet consectetur adipiscing elit. Adipiscing elit quisque faucibus ex sapien vitae pellentesque. Vitae pellentesque sem placerat in id cursus mi. Cursus mi pretium tellus duis convallis tempus leo. Tempus leo eu aenean sed diam urna tempor. Urna tempor pulvinar vivamus fringilla lacus nec metus.
+          </div>
+          <div id="toggle-message" class="cursor-pointer text-blue-500 mt-2">
+            Show more
+          </div>
+        </div>
+
+        <div class="flex flex-row justify-start text-gray-600 items-center mx-0.4 my-3">
+          <div class="flex ml-3px">
+            <div class="">
+              <svg class="fill-current text-gray-600 mt-1" xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="22px" fill="#e3e3e3"><path d="M367-527q-47-47-47-113t47-113q47-47 113-47t113 47q47 47 47 113t-47 113q-47 47-113 47t-113-47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm296.5-343.5Q560-607 560-640t-23.5-56.5Q513-720 480-720t-56.5 23.5Q400-673 400-640t23.5 56.5Q447-560 480-560t56.5-23.5ZM480-640Zm0 400Z"/></svg>
+            </div>
+            <div class="font-['Nunito'] mr-7 ml-1 font-normal text-[18px]">Admin</div>
+          </div>
+          <div class="flex ">
+            <div>
+                <svg class="fill-current text-gray-600 mt-1" xmlns="http://www.w3.org/2000/svg" height="19px" viewBox="0 -960 960 960" width="21px" fill="#e3e3e3"><path d="M200-640h560v-80H200v80Zm0 0v-80 80Zm0 560q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v227q-19-9-39-15t-41-9v-43H200v400h252q7 22 16.5 42T491-80H200Zm378.5-18.5Q520-157 520-240t58.5-141.5Q637-440 720-440t141.5 58.5Q920-323 920-240T861.5-98.5Q803-40 720-40T578.5-98.5ZM787-145l28-28-75-75v-112h-40v128l87 87Z"/></svg>
+            </div>
+            <div class="font-['Nunito'] mr-4 ml-1 font-normal text-[16px]">23 June, 2026
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-row justify-between items-center">
+          <div class="rounded-xl bg-purple-300 text-purple-900 px-2 py-1">Private</div>
+          <div class="rounded-xl bg-pink-200 text-pink-500 px-2 py-1">Feature</div>
+          <div class="rounded-xl bg-blue-200 text-blue-800 px-2 py-1">Pagli</div>
+        </div>
+      </div>
+    </div>
+  
+    <script src="../scripts/noticeboard.js"></script>
+  </body>
+</html>
