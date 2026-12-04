@@ -1,3 +1,3 @@
 # Merge Conflict Demonstration
 
-Project status: Initial version
+Project status: Version A - Issue reporting improvements
