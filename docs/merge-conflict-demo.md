@@ -1,3 +1,3 @@
 # Merge Conflict Demonstration
 
-Project status: Version A - Issue reporting improvements
+Project status: Issue reporting and lost-and-found improvements
