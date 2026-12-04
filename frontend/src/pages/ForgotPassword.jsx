@@ -10,7 +10,7 @@ function ForgotPassword() {
       <form className="auth-card" style={{ maxWidth: 540, marginTop: 20 }}>
         <label>
           <span>Email address</span>
-          <input type="email" name="email" placeholder="you@ruet.ac.bd" required style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #e6eef8', width: '100%' }} />
+          <input type="email" name="email" placeholder="you@ruet.ac.bd" required style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid var(--border)', width: '100%' }} />
         </label>
         <div style={{ display: 'flex', gap: 12, marginTop: 12 }}>
           <button type="submit" className="button">Send reset email</button>

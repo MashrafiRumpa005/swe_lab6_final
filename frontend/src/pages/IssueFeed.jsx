@@ -615,9 +615,9 @@ function IssueFeed() {
             <div className="if-filter-title">Status</div>
             {[
               { val: 'All', label: 'All Issues', dot: null },
-              { val: 'Pending', label: 'Pending', dot: '#F59E0B', pulse: true },
-              { val: 'In Progress', label: 'In Progress', dot: '#3b82f6' },
-              { val: 'Resolved', label: 'Resolved', dot: '#10b981' },
+              { val: 'Pending', label: 'Pending', dot: 'var(--warning)', pulse: true },
+              { val: 'In Progress', label: 'In Progress', dot: 'var(--info)' },
+              { val: 'Resolved', label: 'Resolved', dot: 'var(--success)' },
             ].map(({ val, label, dot, pulse }) => (
               <label
                 key={val}
@@ -1066,7 +1066,7 @@ function IssueFeed() {
                           </form>
                         ) : !isAdminPanel ? (
                           <div className="if-comment-login-msg">
-                            <a href="/login" style={{ color: '#2563eb', fontWeight: 600 }}>Sign in</a> to write a comment.
+                            <a href="/login" style={{ color: 'var(--teal)', fontWeight: 600 }}>Sign in</a> to write a comment.
                           </div>
                         ) : null}
                       </div>
@@ -1085,15 +1085,15 @@ function IssueFeed() {
             <div className="if-rs-title">Overview</div>
             <div className="if-stats-grid">
               <div className="if-stat-card">
-                <div className="if-stat-num" style={{ color: '#E24B4A' }}>{pendingCount}</div>
+                <div className="if-stat-num" style={{ color: 'var(--warning)' }}>{pendingCount}</div>
                 <div className="if-stat-lbl">Pending</div>
               </div>
               <div className="if-stat-card">
-                <div className="if-stat-num" style={{ color: '#3b82f6' }}>{progressCount}</div>
+                <div className="if-stat-num" style={{ color: 'var(--info)' }}>{progressCount}</div>
                 <div className="if-stat-lbl">In Progress</div>
               </div>
               <div className="if-stat-card">
-                <div className="if-stat-num" style={{ color: '#10b981' }}>{resolvedCount}</div>
+                <div className="if-stat-num" style={{ color: 'var(--success)' }}>{resolvedCount}</div>
                 <div className="if-stat-lbl">Resolved</div>
               </div>
               <div className="if-stat-card">
@@ -1127,9 +1127,9 @@ function IssueFeed() {
           <div className="if-rs-section" style={{ borderBottom: 'none' }}>
             <div className="if-rs-title">Trending Categories</div>
             {[
-              { rank: 1, emoji: '⚡', name: 'Electrical', bg: 'rgba(245,158,11,0.1)', cat: 'Electrical' },
-              { rank: 2, emoji: '📡', name: 'Internet', bg: 'rgba(59,130,246,0.1)', cat: 'Internet' },
-              { rank: 3, emoji: '💧', name: 'Water', bg: 'rgba(16,185,129,0.1)', cat: 'Water' },
+              { rank: 1, emoji: '⚡', name: 'Electrical', bg: 'var(--warning-bg)', cat: 'Electrical' },
+              { rank: 2, emoji: '📡', name: 'Internet', bg: 'var(--info-bg)', cat: 'Internet' },
+              { rank: 3, emoji: '💧', name: 'Water', bg: 'var(--success-bg)', cat: 'Water' },
             ].map(({ rank, emoji, name, bg, cat }) => (
               <div key={cat} className="if-trend-item">
                 <div className="if-trend-rank">{rank}</div>

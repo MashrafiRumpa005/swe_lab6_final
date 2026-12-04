@@ -166,29 +166,29 @@ function About() {
             {[
               {
                 icon: 'ti-edit',
-                color: '#E6F1FB',
-                iconColor: '#185FA5',
+                color: 'var(--sage)',
+                iconColor: 'var(--navy)',
                 title: 'Issue Submission',
                 body: 'Students upload issues with descriptions, photos, and location. Each report gets a unique ID for tracking throughout its lifecycle.',
               },
               {
                 icon: 'ti-checks',
-                color: '#E1F5EE',
-                iconColor: '#0F6E56',
+                color: 'var(--success-bg)',
+                iconColor: 'var(--success)',
                 title: 'Real-time Resolution Tracking',
                 body: 'Campus teams update issue status live — Under Review, In Progress, or Resolved — so reporters always know what\'s happening.',
               },
               {
                 icon: 'ti-users',
-                color: '#EEEDFE',
-                iconColor: '#534AB7',
+                color: 'var(--sage)',
+                iconColor: 'var(--teal)',
                 title: 'Role-Based Access Control',
                 body: 'Students and campus teams share a clear reporting flow — helping every report reach the right people quickly.',
               },
               {
                 icon: 'ti-archive',
-                color: '#FAEEDA',
-                iconColor: '#854F0B',
+                color: 'var(--warning-bg)',
+                iconColor: 'var(--warning)',
                 title: 'Issue History & Archive',
                 body: 'All closed issues are archived and searchable. Identify recurring patterns and make data-driven decisions to improve campus life.',
               },
@@ -216,8 +216,8 @@ function About() {
           </p>
           <div className="ab-feed-cards">
             <div className="ab-feed-card">
-              <div className="ab-feed-icon" style={{ background: '#E6F1FB' }}>
-                <i className="ti ti-world" style={{ fontSize: '22px', color: '#185FA5' }} aria-hidden="true" />
+              <div className="ab-feed-icon" style={{ background: 'var(--sage)' }}>
+                <i className="ti ti-world" style={{ fontSize: '22px', color: 'var(--navy)' }} aria-hidden="true" />
               </div>
               <h3>Public Feed</h3>
               <p>
@@ -232,8 +232,8 @@ function About() {
               </ul>
             </div>
             <div className="ab-feed-card">
-              <div className="ab-feed-icon" style={{ background: '#EEEDFE' }}>
-                <i className="ti ti-lock" style={{ fontSize: '22px', color: '#534AB7' }} aria-hidden="true" />
+              <div className="ab-feed-icon" style={{ background: 'var(--sage)' }}>
+                <i className="ti ti-lock" style={{ fontSize: '22px', color: 'var(--teal)' }} aria-hidden="true" />
               </div>
               <h3>Private Feed</h3>
               <p>
